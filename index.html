@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FF6A00" />
+  <meta name="description" content="Consulta de cédulas venezolanas en tiempo real a través de la base de datos SAIME." />
+  <title>Consulta SAIME · Cédula Venezuela</title>
+
+  <!-- PWA & Mobile Meta -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SAIME Aliado" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background shapes -->
+  <div class="bg-shape bg-shape-1"></div>
+  <div class="bg-shape bg-shape-2"></div>
+
+  <main class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-wrap">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="12" fill="#FF6A00"/>
+            <path d="M12 20C12 15.582 15.582 12 20 12C24.418 12 28 15.582 28 20C28 24.418 24.418 28 20 28" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M20 16V20L23 22" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="20" cy="20" r="2" fill="white"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="logo-title">Consulta SAIME</h1>
+          <p class="logo-subtitle">Verificación de Cédula Venezuela</p>
+        </div>
+      </div>
+      <div class="movilnet-badge">
+        <span>Aliado</span>
+      </div>
+    </header>
+
+    <!-- Search Card -->
+    <section class="card search-card">
+      <p class="card-label">Ingresa el número de cédula</p>
+
+      <div class="input-row">
+        <div class="prefix-select-wrap">
+          <select id="prefix" class="prefix-select" aria-label="Tipo de cédula">
+            <option value="V">V</option>
+            <option value="E">E</option>
+          </select>
+        </div>
+        <input
+          id="cedula-input"
+          type="number"
+          inputmode="numeric"
+          class="cedula-input"
+          placeholder="Ej. 12345678"
+          min="1"
+          max="99999999"
+          aria-label="Número de cédula"
+        />
+        <button id="btn-consultar" class="btn-consultar" aria-label="Consultar cédula">
+          <svg id="btn-icon-search" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+          <svg id="btn-icon-loading" class="spin hidden" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+            <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+          </svg>
+        </button>
+      </div>
+
+      <p class="hint">Solo el número, sin puntos ni guiones</p>
+    </section>
+
+    <!-- Utility Actions -->
+    <section class="utils-row">
+      <button id="btn-share" class="btn-util">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+        Compartir
+      </button>
+      <button id="btn-install" class="btn-util">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        Instalar App
+      </button>
+    </section>
+
+    <!-- Install Modal -->
+    <div id="install-modal" class="modal hidden">
+      <div class="modal-content">
+        <button class="modal-close">&times;</button>
+        <h3>Guía de Instalación</h3>
+        <p class="modal-sub">Instala esta aplicación en tu pantalla de inicio para acceder rápidamente.</p>
+        
+        <div class="install-steps">
+          <!-- Android Section -->
+          <div class="step-group">
+            <div class="step-header">
+              <span class="step-icon">🤖</span>
+              <strong>Android (Google Chrome)</strong>
+            </div>
+            <ol class="detailed-steps">
+              <li>Abre el menú de Chrome (presiona los <strong>tres puntos ⋮</strong> arriba a la derecha).</li>
+              <li>Busca y selecciona la opción <strong>"Instalar aplicación"</strong> o "Agregar a la pantalla principal".</li>
+              <li>Confirma en la ventana emergente presionando <strong>"Instalar"</strong>.</li>
+            </ol>
+          </div>
+
+          <!-- iOS Section -->
+          <div class="step-group">
+            <div class="step-header">
+              <span class="step-icon">🍎</span>
+              <strong>iPhone / iPad (Safari)</strong>
+            </div>
+            <ol class="detailed-steps">
+              <li>Presiona el botón <strong>Compartir</strong> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#007AFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-bottom: 2px;"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg> (en la barra inferior).</li>
+              <li>Desliza hacia arriba y selecciona <strong>"Agregar al inicio"</strong>.</li>
+              <li>Presiona <strong>"Agregar"</strong> en la esquina superior derecha para confirmar.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="copy-link-section">
+          <p>También puedes copiar el enlace directo:</p>
+          <div class="copy-box">
+            <input type="text" id="copy-url-input" readonly value="https://consultasaimealiado.web.app">
+            <button id="btn-copy-modal" class="btn-copy">Copiar</button>
+          </div>
+        </div>
+
+        <button id="btn-install-native" class="btn-consultar hidden" style="width: 100%; margin-top: 15px;">Instalar Ahora</button>
+      </div>
+    </div>
+
+    <!-- Result Card -->
+    <section id="result-card" class="card result-card hidden" aria-live="polite">
+
+      <!-- SUCCESS -->
+      <div id="result-success" class="result-block hidden">
+        <div class="result-icon-wrap success-wrap">
+          <svg class="result-icon check-icon" viewBox="0 0 52 52" fill="none">
+            <circle class="check-circle" cx="26" cy="26" r="24" stroke="#22C55E" stroke-width="3"/>
+            <path class="check-path" d="M14 27L22 35L38 18" stroke="#22C55E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="result-status success-text">Registrado en SAIME</p>
+        <div id="data-grid" class="data-grid"></div>
+      </div>
+
+      <!-- NOT FOUND -->
+      <div id="result-notfound" class="result-block hidden">
+        <div class="result-icon-wrap error-wrap">
+          <svg class="result-icon x-icon" viewBox="0 0 52 52" fill="none">
+            <circle class="x-circle" cx="26" cy="26" r="24" stroke="#EF4444" stroke-width="3"/>
+            <path class="x-path" d="M17 17L35 35M35 17L17 35" stroke="#EF4444" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="result-status error-text">No registrada en SAIME</p>
+        <p class="result-sub">La cédula consultada no se encontró en la base de datos.</p>
+      </div>
+
+      <!-- ERROR -->
+      <div id="result-error" class="result-block hidden">
+        <div class="result-icon-wrap warning-wrap">
+          <svg class="result-icon" viewBox="0 0 52 52" fill="none">
+            <circle cx="26" cy="26" r="24" stroke="#F59E0B" stroke-width="3"/>
+            <path d="M26 16V28" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="26" cy="36" r="2" fill="#F59E0B"/>
+          </svg>
+        </div>
+        <p class="result-status warning-text">Error en la consulta</p>
+        <p id="error-msg" class="result-sub"></p>
+      </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Datos provistos por <a href="https://cedula.com.ve" target="_blank" rel="noopener">cedula.com.ve</a> · SAIME Venezuela</p>
+      <p style="margin-top: 8px; opacity: 0.8;">© Creative Web IA Todos los derechos reservados · <a href="mailto:Contactocreativeweb@gmail.com">Contactocreativeweb@gmail.com</a></p>
+    </footer>
+
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
